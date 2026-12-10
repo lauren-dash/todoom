@@ -10,7 +10,7 @@ slug = "todo"
 title = "TODOOM"
 description = "All your doom in one place"
 thumbnail = "template.svg"
-version = "v2"
+version = "v3"
 
 # How this template is DERIVED from the workspace it came from. An
 # update re-runs this recipe rather than diffing two repos, which is what

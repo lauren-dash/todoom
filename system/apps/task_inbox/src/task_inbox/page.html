@@ -260,7 +260,6 @@ const SOURCES = { email: "Gmail", slack: "Slack", "google-docs": "Google Docs", 
 const TABS = ["personal", "work"];
 // "Do it for me" only where an agent can actually do the thing.
 const AGENT_OK = /\b(rsvp|pay|sign up|schedule|book|order|activate|renew|register|buy|cancel|return|transfer|venmo|confirm)\b/i;
-const TODAY_PER_TAB = 5;
 let view = "today";
 let todayTab = "personal";   // which half of Today a narrow screen shows
 let menuFor = null;          // task id whose snooze menu is open
@@ -300,13 +299,13 @@ function listFor(v, tab) {
   const shown = new Set(DATA.tasks.map(t => t.id));
   const ts = [...DATA.tasks, ...[...removed.values()].map(r => r.task).filter(t => !shown.has(t.id))];
   // Tasks you add (with no due date) go to the bottom of the list you added them in,
-  // in the order you added them, and never count against Today's cap.
+  // in the order you added them.
   const added = t => t.source === "manual" && !t.due;
   const oldestFirst = (a, b) => ((a.date || "") < (b.date || "") ? -1 : 1);
   if (v === "today") {
     const pick = t => t.tab === tab && !isOverdue(t) && inToday(t);
     const open = ts.filter(t => stays(t) && pick(t));
-    return [...open.filter(t => !added(t)).sort(byLate).slice(0, TODAY_PER_TAB), ...open.filter(added).sort(oldestFirst)];
+    return [...open.filter(t => !added(t)).sort(byLate), ...open.filter(added).sort(oldestFirst)];
   }
   if (v === "personal" || v === "work") {
     const open = ts.filter(t => stays(t) && t.tab === v && !isOverdue(t));

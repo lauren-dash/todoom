@@ -2,7 +2,7 @@
 title: "TODOOM"
 description: "All your doom in one place"
 thumbnail: "template.svg"
-version: v2
+version: v3
 format: v2
 ---
 
@@ -251,6 +251,8 @@ This is distinct from "Adaptation history" below, which is the ADOPTERS' log.
 ### v1 (2026-10-27) -- first version: the two-column TODOOM app with search and the task finder skill, reading seven sources from a fill-in settings file, refreshing incrementally, keeping open tasks until you clear them, never bringing back what you checked off, and turning Slack look-later marks into tasks
 
 ### v2 (2026-11-19) -- Redesign (Today split into Personal and Work, Overdue and Snoozed lists, snooze, quiet rows with hover actions, View window, search), phone layout, instant add and check-off, weekly recap, new icon, Mac catch-up on wake, smarter task finding; moved to the current Studio foundation.
+
+### v3 (2026-12-10) -- Today shows every task that qualifies instead of stopping at five per column.
 
 ## Adaptation history
 
